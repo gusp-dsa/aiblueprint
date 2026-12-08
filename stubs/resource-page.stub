@@ -1,0 +1,11 @@
+<?php
+
+namespace App\Filament\Resources\{{NAME}}Resource\Pages;
+
+use App\Filament\Resources\{{NAME}}Resource;
+use Filament\Resources\Pages\{{PARENT}};
+
+final class {{CLASS}} extends {{PARENT}}
+{
+    protected static string $resource = {{NAME}}Resource::class;
+{{ACTION}}}

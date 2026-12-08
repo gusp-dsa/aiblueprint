@@ -1,0 +1,1 @@
+Descreva seu sistema na conversa e peça ao assistente: "Leia este contrato e devolva somente um objeto JSON válido para blueprint.json, sem comentários ou Markdown." Em seguida, cole o conteúdo de SCHEMA_REFERENCE.md e o exemplo do README. Salve a resposta como blueprint.json, execute `php artisan ai:validate` e depois `php artisan ai:build`.

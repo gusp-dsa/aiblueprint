@@ -1,0 +1,18 @@
+{
+  "name": "blueprint/laravel-ai-blueprint",
+  "description": "Deterministic Laravel and Filament application compiler from a compact JSON blueprint",
+  "type": "library",
+  "license": "MIT",
+  "require": {
+    "php": "^8.3",
+    "laravel/framework": "^12.0",
+    "filament/filament": "^4.0",
+    "spatie/laravel-permission": "^6.0"
+  },
+  "autoload": {
+    "psr-4": {"AiBlueprint\\": "src/"}
+  },
+  "extra": {
+    "laravel": {"providers": ["AiBlueprint\\AiBlueprintServiceProvider"]}
+  }
+}

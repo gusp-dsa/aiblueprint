@@ -1,0 +1,22 @@
+<?php
+
+namespace App\Filament\Widgets;
+
+{{IMPORTS}}
+use Filament\Widgets\StatsOverviewWidget;
+use Filament\Widgets\StatsOverviewWidget\Stat;
+
+final class BlueprintStats extends StatsOverviewWidget
+{
+    public static function canView(): bool
+    {
+        return {{CHECKS}};
+    }
+
+    protected function getStats(): array
+    {
+        $stats = [];
+{{STATS}}
+        return $stats;
+    }
+}

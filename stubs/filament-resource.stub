@@ -1,0 +1,52 @@
+<?php
+
+namespace App\Filament\Resources;
+
+use App\Models\{{NAME}};
+use App\Filament\Resources\{{NAME}}Resource\Pages;
+use BackedEnum;
+use Filament\Actions\DeleteAction;
+use Filament\Actions\EditAction;
+use Filament\Forms\Components\DatePicker;
+use Filament\Forms\Components\DateTimePicker;
+use Filament\Forms\Components\Select;
+use Filament\Forms\Components\TextInput;
+use Filament\Forms\Components\Textarea;
+use Filament\Forms\Components\Toggle;
+use Filament\Resources\Resource;
+use Filament\Schemas\Schema;
+use Filament\Tables\Columns\TextColumn;
+use Filament\Tables\Filters\SelectFilter;
+use Filament\Tables\Filters\TernaryFilter;
+use Filament\Tables\Table;
+
+final class {{NAME}}Resource extends Resource
+{
+    protected static ?string $model = {{NAME}}::class;
+    protected static string | BackedEnum | null $navigationIcon = '{{ICON}}';
+
+    public static function form(Schema $schema): Schema
+    {
+        return $schema->components([
+{{FORMS}}
+        ]);
+    }
+
+    public static function table(Table $table): Table
+    {
+        return $table->columns([
+{{COLUMNS}}
+        ])->filters([
+{{FILTERS}}
+        ])->recordActions([EditAction::make(), DeleteAction::make()]);
+    }
+
+    public static function getPages(): array
+    {
+        return [
+            'index' => Pages\List{{PLURAL}}::route('/'),
+            'create' => Pages\Create{{PLURAL}}::route('/create'),
+            'edit' => Pages\Edit{{PLURAL}}::route('/{record}/edit'),
+        ];
+    }
+}

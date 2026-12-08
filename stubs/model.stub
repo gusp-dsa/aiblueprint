@@ -1,0 +1,22 @@
+<?php
+
+namespace App\Models;
+
+use Illuminate\Database\Eloquent\Model;
+use Illuminate\Database\Eloquent\Relations\BelongsTo;
+
+final class {{NAME}} extends Model
+{
+    protected $table = '{{TABLE}}';
+
+    protected $fillable = [{{FILLABLE}}];
+
+    protected function casts(): array
+    {
+        return [
+{{CASTS}}
+        ];
+    }
+
+{{RELATIONS}}
+}

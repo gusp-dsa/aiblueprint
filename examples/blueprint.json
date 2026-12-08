@@ -1,0 +1,35 @@
+{
+  "app": {
+    "name": "Vendas",
+    "color": "#2563eb",
+    "locale": "pt_BR"
+  },
+  "roles": ["admin", "operador"],
+  "entities": {
+    "Cliente": {
+      "icon": "heroicon-o-user-group",
+      "fields": {
+        "nome": "string:required",
+        "email": "string:required:unique"
+      },
+      "permissions": {
+        "admin": "*",
+        "operador": ["view", "create"]
+      },
+      "widgets": ["count"]
+    },
+    "Pedido": {
+      "icon": "heroicon-o-shopping-cart",
+      "fields": {
+        "cliente_id": "belongsTo:Cliente:required",
+        "valor_total": "money:required",
+        "criado_em": "date"
+      },
+      "permissions": {
+        "admin": "*",
+        "operador": ["view", "create", "update"]
+      },
+      "widgets": ["count", "sum:valor_total"]
+    }
+  }
+}
